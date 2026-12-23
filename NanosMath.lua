@@ -116,15 +116,10 @@ end
 
 function NanosMath.LocalToWorld(local_location, local_rotation, actor)
 	local actor_location = actor:GetLocation()
-	local actor_rotation = actor:GetRotation()
-	local actor_scale = actor:GetScale()
+	local actor_quaternion = actor:GetRotation():Quaternion()
 
-	local forward = actor_rotation:GetForwardVector() * actor_scale
-	local right = actor_rotation:GetRightVector() * actor_scale
-	local up = actor_rotation:GetUpVector() * actor_scale
-
-	local world_location = actor_location + (forward * local_location.X) + (right * local_location.Y) + (up * local_location.Z)
-	local world_rotation = actor_rotation + local_rotation
+	local world_location = actor_location + actor_quaternion:RotateVector(local_location * actor:GetScale())
+	local world_rotation = (actor_quaternion * local_rotation:Quaternion()):Rotator()
 
 	return world_location, world_rotation
 end
