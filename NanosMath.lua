@@ -68,17 +68,14 @@ function NanosMath.VInterpTo(current, target, delta_time, interp_speed)
 end
 
 function NanosMath.VInterpConstantTo(current, target, delta_time, interp_speed)
+	if (interp_speed <= 0) then return target end
+
 	local delta = target - current
 	local delta_m = delta:Size()
 	local max_step = interp_speed * delta_time
 
 	if (delta_m > max_step) then
-		if (max_step > 0) then
-			local delta_n = delta / delta_m
-			return current + delta_n * max_step
-		end
-	else
-		return current
+		return current + delta * (max_step / delta_m)
 	end
 
 	return target
@@ -91,7 +88,7 @@ function NanosMath.RInterpConstantTo(current, target, delta_time, interp_speed)
 	local delta_interp_speed = interp_speed * delta_time
 	local delta_move = (target - current):GetNormalized()
 
-	local result = Rotator(
+	local result = current + Rotator(
 		NanosMath.Clamp(delta_move.Pitch, -delta_interp_speed, delta_interp_speed),
 		NanosMath.Clamp(delta_move.Yaw, -delta_interp_speed, delta_interp_speed),
 		NanosMath.Clamp(delta_move.Roll, -delta_interp_speed, delta_interp_speed)
