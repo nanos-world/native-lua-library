@@ -1,3 +1,6 @@
+-- Overrides require to call Package.Require instead
+require = Package.Require
+
 -- Overrides print to call Console Log instead
 print = function(...)
 	Console.Log(string.format(string.rep("%s\t", select("#", ...)), ...))
