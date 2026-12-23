@@ -127,3 +127,7 @@ end
 function NanosMath.RandomFloat(min, max)
 	return min + math.random() * (max - min)
 end
+
+function NanosMath.Lerp(base, target, factor)
+	return base + (target - base):GetNormalized() * NanosMath.Clamp(factor, 0, 1)
+end
