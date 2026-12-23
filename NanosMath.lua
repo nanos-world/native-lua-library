@@ -129,5 +129,22 @@ function NanosMath.RandomFloat(min, max)
 end
 
 function NanosMath.Lerp(base, target, factor)
-	return base + (target - base):GetNormalized() * NanosMath.Clamp(factor, 0, 1)
+	factor = NanosMath.Clamp(factor, 0, 1)
+
+	local metatable = getmetatable(base)
+
+	-- Rotators go through the shortest path
+	if (metatable == Rotator) then
+		return base + (target - base):GetNormalized() * factor
+	end
+
+	-- Quats too: q and -q are the same rotation, so it goes to the closest one
+	if (metatable == Quat) then
+		local dot = base.X * target.X + base.Y * target.Y + base.Z * target.Z + base.W * target.W
+		local result = base * (1 - factor) + target * (dot < 0 and -factor or factor)
+		result:Normalize()
+		return result
+	end
+
+	return base * (1 - factor) + target * factor
 end
