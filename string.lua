@@ -33,3 +33,22 @@ function string.ToTable(str)
 
 	return tbl
 end
+
+function string.Split(str, delimiter)
+	if (not delimiter or delimiter == "") then return string.ToTable(str) end
+
+	local result = {}
+	local position = 1
+
+	while true do
+		local first, last = string.find(str, delimiter, position, true)
+		if (not first) then break end
+
+		result[#result + 1] = string.sub(str, position, first - 1)
+		position = last + 1
+	end
+
+	result[#result + 1] = string.sub(str, position)
+
+	return result
+end
